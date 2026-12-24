@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>臺北市北投自造教育及科技中心 — 貼文彙整</title>
+<title>臺北市北投自造教育及科技中心</title>
 <style>
   :root {
     --bg: #f0f2f5;
@@ -236,7 +236,7 @@
 
 <header>
   <div class="header-inner">
-    <h1>臺北市北投自造教育及科技中心 — 貼文彙整</h1>
+    <h1>臺北市北投自造教育及科技中心</h1>
     <input type="text" id="searchInput" class="search-bar" placeholder="搜尋貼文標題、內文、日期或分類..." autocomplete="off">
     <div class="filters" id="filterContainer"></div>
   </div>
@@ -405,6 +405,22 @@ document.getElementById('loadMoreBtn').addEventListener('click', renderMore);
 
 renderFilters();
 applyFilters();
+</script>
+  <script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const cleanPhotos = () => {
+      document.querySelectorAll(".post-title, .post-body").forEach(el => {
+        // 清除開頭連續出現的「相片」與空白
+        el.textContent = el.textContent.replace(/^(\s*相片\s*)+/g, "").trim();
+      });
+    };
+    cleanPhotos();
+    // 若頁面有即時搜尋或分類篩選重新渲染，也自動再清一次
+    const container = document.getElementById("postsContainer");
+    if (container) {
+      new MutationObserver(cleanPhotos).observe(container, { childList: true });
+    }
+  });
 </script>
 </body>
 </html>
